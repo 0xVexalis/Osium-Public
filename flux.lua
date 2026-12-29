@@ -191,11 +191,11 @@ if readfile('.fluxusui')=='2'then
                     Position = UDim2.new(0.5, -15, 0, 60);
                 }, 0.5, Enum.EasingStyle.Linear);
             else
-                ShowUI.Position = UDim2.new(-0.1, -100, 0, 0);
+                ShowUI.Position = UDim2.new(1, 100, 0, 110);
             
                 local time = tween_property(ShowUI, 
                 {
-                    Position = UDim2.new(0, 15, 0, 60);
+                    Position = UDim2.new(1, -48, 0, 110);
                 }, 0.5, Enum.EasingStyle.Linear);
             end
         end
@@ -208,6 +208,12 @@ if readfile('.fluxusui')=='2'then
                 }, 0.5, Enum.EasingStyle.Linear);
                 
                 wait(time - 0.1);
+            else
+                local time = tween_property(ShowUI,
+                {
+                    Position = UDim2.new(1, 100, 0, 110);
+                }, 0.3, Enum.EasingStyle.Linear);
+                wait(time - 0.05);
             end
             
             ShowUI.Visible = false;
@@ -232,7 +238,7 @@ if readfile('.fluxusui')=='2'then
             Notification.Name = "Notification"
             Notification.Parent = ScreenGui
             Notification.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-            Notification.BorderColor3 = Color3.fromRGB(25, 25, 25)
+            Notification.BorderCoor3 = Color3.fromRGB(25, 25, 25)
             Notification.BorderSizePixel = 0
             Notification.Position = UDim2.new(0.5, -210, 0.5, -120)
             Notification.Size = UDim2.new(0, 420, 0, 240)
@@ -318,17 +324,13 @@ if readfile('.fluxusui')=='2'then
         Logo.AutoButtonColor = false;
         Logo.MouseButton1Down:Connect(hide_ui)
 
-        spawn(function()
-            repeat wait() until game:GetService("CoreGui").TopBarApp ~= nil
-            
-            --game:GetService("CoreGui").TopBarApp.TopBarFrame.LeftFrame.MenuIcon.Background.MouseButton1Down:connect(hide_ui)
-        end)
+        -- TopBarApp does not exist on this CoreGui build; the old menu icon hook is disabled.
 
         ShowUI.Parent = ScreenGui
         ShowUI.BackgroundColor3 = Color3.fromRGB(45, 47, 51)
         ShowUI.BorderColor3 = Color3.fromRGB(45, 47, 51)
         ShowUI.BorderSizePixel = 0
-        ShowUI.Position = UDim2.new(-0.1, -100, 0, 0);
+        ShowUI.Position = UDim2.new(1, 100, 0, 110);
         ShowUI.Size = UDim2.new(0, 30, 0, 30)
         ShowUI.Visible = false;
 
@@ -429,7 +431,7 @@ if readfile('.fluxusui')=='2'then
                     end
                 end)
 
-                return Frame, TextButton
+               return Frame, TextButton
             end
 
             function returns:create_section(Name, Callback, TabButton)
@@ -600,7 +602,7 @@ if readfile('.fluxusui')=='2'then
                         Back.BorderSizePixel = 0
                         Back.Size = UDim2.new(0.9, 0, 0, 25)
 
-                        UICorner.Parent = Back
+                       UICorner.Parent = Back
 
                         TextButton.Parent = Back
                         TextButton.BackgroundColor3 = Color3.fromRGB(69, 72, 79)
@@ -943,7 +945,7 @@ if readfile('.fluxusui')=='2'then
                 NextTab.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
                 NextTab.BackgroundTransparency = 1
                 NextTab.BorderSizePixel = 0
-                NextTab.Position = UDim2.new(0.0638823658, 0, 0, 0)
+                NextTab.Position = UDim2.new(.0638823658, 0, 0, 0)
                 NextTab.Size = UDim2.new(0, 30, 1, 0)
                 
                 Frame_4.Parent = NextTab
@@ -1350,7 +1352,7 @@ if readfile('.fluxusui')=='2'then
             
                 TextButton.Parent = ClearHistory
                 TextButton.BackgroundColor3 = Color3.fromRGB(69, 72, 79)
-                TextButton.BackgroundTransparency = 1
+               TextButton.BackgroundTransparency = 1
                 TextButton.BorderSizePixel = 0
                 TextButton.Size = UDim2.new(1, 0, 1, 0)
                 TextButton.Font = Enum.Font.GothamBold
@@ -1504,7 +1506,7 @@ if readfile('.fluxusui')=='2'then
                     Author.BorderColor3 = Color3.fromRGB(0, 0, 0)
                     Author.BorderSizePixel = 0
                     Author.Position = UDim2.new(0.011712254, 0, -0.0285714287, 40)
-                    Author.Size = UDim2.new(0.978287756, 0, -0.05714285, 25)
+                   Author.Size = UDim2.new(0.978287756, 0, -0.05714285, 25)
                     Author.Font = Enum.Font.Gotham
                     Author.Text = "By "..author
                     Author.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -1666,7 +1668,7 @@ if readfile('.fluxusui')=='2'then
                 TextBox.FocusLost:connect(function()
                     if TextBox.Text == "" then
                         return;
-                    end 
+                   end 
             
                     if History1.Visible == false then
                         History1.TextButton.Text = TextBox.Text;
@@ -1834,7 +1836,7 @@ if readfile('.fluxusui')=='2'then
                 main_console_container:create_button("Clear", function()
                     for i,v in pairs(ScrollingFrame:GetChildren()) do
                         if v:IsA("TextLabel") then
-                            v:Remove()
+                            v:Remov()
                         end
                     end
                 end, { Purple = false })
@@ -2008,7 +2010,7 @@ if readfile('.fluxusui')=='2'then
                 end, { Enabled = SaveTabs })
                 
                 main_settings_container:create_toggle("Center Minimize", function(state)
-                    CenterMinimize = state;
+                    CenterMinimize= state;
             
                     pcall(save_settings);
                 end, { Enabled = CenterMinimize })
@@ -2199,12 +2201,19 @@ else
         else
             --setfflag("UseNewCapsApi2", "false")
             
+            local _orig_gethui = gethui
             getgenv().gethui = function()
-                return game.CoreGui
+                local okc, cg = pcall(function() return game.CoreGui end)
+                if okc and cg then return cg end
+                if _orig_gethui then
+                    local oku, ui = pcall(_orig_gethui)
+                    if oku and ui then return ui end
+                end
+                return game:GetService("Players").LocalPlayer:FindFirstChild("PlayerGui")
             end
         end
             
-        repeat wait() until game:IsLoaded()
+       repeat wait() until game:IsLoaded()
 
         --print("loaded");
 
@@ -2419,7 +2428,7 @@ else
                             VirtualInput.touchStart(posFrom)
                             started = true
                         else
-                            passed = passed + dt
+                            pased = passed + dt
                             if duration and passed < duration then
                                 local percent = passed / duration
                                 local pos = (posTo - posFrom) * percent + posFrom
@@ -2748,7 +2757,7 @@ else
             return;
         end
 
-        Parent=Instance.new("ScreenGui")Parent.Parent=gethui();Parent.Name="flView"Parent.IgnoreGuiInset=true;local a=math.floor;local b={Visible=true,Transparency=true,Color=true,Thickness=true}local c={PointA=true,PointB=true,PointC=true,PointD=true,A=1,B=2,C=3,D=4}local function e()local f={newDrawing("Line"),newDrawing("Line"),newDrawing("Line"),newDrawing("Line")}local g;g=setmetatable({Remove=function(self)setmetatable(g,{})self.Remove=nil;for h=1,4 do f[h]:Remove()end end},{__newindex=function(self,i,j)if b[i]then for h=1,4 do f[h][i]=j end;return end;local k=c[i]if k then k=c[tostring(i):sub(-1)]f[k].From=j;f[k+1-a(k/4)*4].To=j;return end end})return g end;local function l(m,n,o)local p=2;if not n then n=UDim2.new(0,0,0,0)else n=UDim2.new(0,n.X,0,n.Y)end;if not m then m=UDim2.new(0,0,0,0)else m=UDim2.new(0,m.X,0,m.Y)end;local q,r=n.X.Offset-m.X.Offset,n.Y.Offset-m.Y.Offset;local h=(q*q+r*r)^.5;local s=math.atan2(r,q)o.Size=UDim2.new(0,h,0,p)local t,u=0.5*(m.X.Offset+n.X.Offset),0.5*(m.Y.Offset+n.Y.Offset)o.Position=UDim2.new(0,t-0.5*h,0,u-0.5*p)o.Rotation=math.deg(s)o.BorderSizePixel=0;return o end;getgenv().Drawing={}Parent=Instance.new("ScreenGui")Parent.Parent=gethui();Parent.Name="flView"Parent.IgnoreGuiInset=true;local function l(m,n,o)local p=2;if not n then n=UDim2.new(0,0,0,0)else n=UDim2.new(0,n.X,0,n.Y)end;if not m then m=UDim2.new(0,0,0,0)else m=UDim2.new(0,m.X,0,m.Y)end;local q,r=n.X.Offset-m.X.Offset,n.Y.Offset-m.Y.Offset;local h=(q*q+r*r)^.5;local s=math.atan2(r,q)o.Size=UDim2.new(0,h,0,p)local t,u=0.5*(m.X.Offset+n.X.Offset),0.5*(m.Y.Offset+n.Y.Offset)o.Position=UDim2.new(0,t-0.5*h,0,u-0.5*p)o.Rotation=math.deg(s)o.BorderSizePixel=0;return o end;Drawing.Fonts={}Drawing.Fonts.UI=0;Drawing.Fonts.System=1;Drawing.Fonts.Plex=2;Drawing.Fonts.Monospace=3;Drawing.new=newcclosure(function(v)if v=="Triangle"then local w={}return setmetatable({},{__index=function(self,x)if x=="Remove"or x=="Destroy"then return function()end end;return w[x]end,__newindex=function(self,x,y)w[x]=y end})end;if v=="Line"then local w={}local z=Instance.new("Frame",Parent)z.ZIndex=3000;return setmetatable({},{__index=function(self,x)if x=="Remove"or x=="Destroy"then z:Destroy()return function()end end;return w[x]end,__newindex=function(self,x,y)w[x]=y;if x=="Visible"then z.Visible=y end;if x=="Color"then z.BackgroundColor3=y end;if x=="Transparency"then z.BackgroundTransparency=math.clamp(1-y,0,1)end;if x=="From"then d=l(w.From,w.To,z)return nil end;if x=="To"then d=l(w.From,w.To,z)return nil end end})end;if v=="Circle"then local A={}local B=Instance.new("Frame",Parent)B.BorderSizePixel=0;B.AnchorPoint=Vector2.new(0.5,0.5)Instance.new("UICorner",B).CornerRadius=UDim.new(1,0)return setmetatable({},{__index=function(self,x)if x=="Remove"or x=="Destroy"then return function()B:Destroy()end end;return A[x]end,__newindex=function(self,x,y)A[x]=y;if x=="Visible"then B.Visible=y end;if x=="Transparency"then B.BackgroundTransparency=1-y end;if x=="Color"then B.BackgroundColor3=y end;if x=="Position"then B.Position=UDim2.new(0,y.X,0,y.Y)end;if x=="Radius"then B.Size=UDim2.new(0,y*2,0,y*2)end end})end;if v=="Text"then local C={}local D=Instance.new("TextLabel",Parent)D.BorderSizePixel=0;D.AnchorPoint=Vector2.new(0.5,0.5)return setmetatable({},{__index=function(self,x)if x=="Remove"or x=="Destroy"then return function()D:Destroy()end end;return C[x]end,__newindex=function(self,x,y)C[x]=y;if x=="Visible"then D.Visible=y end;if x=="Color"then D.TextColor3=y end;if x=="Position"then D.Position=UDim2.new(0,y.X,0,y.Y)end;if x=="Transparency"then D.TextTransparency=math.clamp(1-y,0,1)end;if x=="Size"then D.TextSize=y-10 end;if x=="Text"then D.Text=y end end})end;if v=="Quad"then return e()end;if v=="Square"then local E={}local F=Instance.new("Frame",Parent)F.BorderSizePixel=0;return setmetatable({},{__index=function(self,x)if x=="Remove"or x=="Destroy"then return function()F:Destroy()end end;return E[x]end,__newindex=function(self,x,y)E[x]=y;if x=="Visible"then E.Visible=true;F.Visible=y end;if x=="Color"then F.BackgroundColor3=y end;if x=="Transparency"then F.BackgroundTransparency=math.clamp(1-y,0,1)end;if x=="Position"then F.Position=UDim2.new(0,y.X,0,y.Y)end;if x=="Size"then F.Size=UDim2.new(0,y.X,0,y.Y)end end})end end)
+        Parent=Instance.new("ScreenGui")Parent.Parent=gethui();Parent.Name="flView"Parent.IgnoreGuiInset=true;local a=math.floor;local b={Visible=true,Transparency=true,Color=true,Thickness=true}local c={PointA=true,PointB=true,PointC=true,PointD=true,A=1,B=2,C=3,D=4}local function e()local f={newDrawing("Line"),newDrawing("Line"),newDrawing("Line"),newDrawing("Line")}local g;g=setmetatable({Remove=function(self)setmetatable(g,{})self.Remove=nil;for h=1,4 do f[h]:Remove()end end},{__newindex=function(self,i,j)if b[i]then for h=1,4 do f[h][i]=j end;return end;local k=c[i]if k then k=c[tostring(i):sub(-1)]f[k].From=j;f[k+1-a(k/4)*4].To=j;return end end})return g end;local function l(m,n,o)local p=2;if not n then n=UDim2.new(0,0,0,0)else n=UDim2.new(0,n.X,0,n.Y)end;if not m then m=UDim2.new(0,0,0,0)else m=UDim2.new(0,m.X,0,m.Y)end;local q,r=n.X.Offset-m.X.Offset,n.Y.Offset-m.Y.Offset;local h=(q*q+r*r)^.5;local s=math.atan2(r,q)o.Size=UDim2.new(0,h,0,p)local t,u=0.5*(m.X.Offset+n.X.Offset),0.5*(m.Y.Offset+n.Y.Offset)o.Position=UDim2.new(0,t-0.5*h,0,u-0.5*p)o.Rotation=math.deg(s)o.BorderSizePixel=0;return o end;getgenv().Drawing={}Parent=Instance.new("ScreenGui")Parent.Parent=gethui();Parent.Name="flView"Parent.IgnoreGuiInset=true;local function l(m,n,o)local p=2;if not n then n=UDim2.new(0,0,0,0)else n=UDim2.new(0,n.X,0,n.Y)end;if not m then m=UDim2.new(0,0,0,0)else m=UDim2.new(0,m.X,0,m.Y)end;local q,r=n.X.Offset-m.X.Offset,n.Y.Offset-m.Y.Offset;local h=(q*q+r*r)^.5;local s=math.atan2(r,q)o.Size=UDim2.new(0,h,0,p)local t,u=0.5*(m.X.Offset+n.X.Offset),0.5*(m.Y.Offset+n.Y.Offset)o.Position=UDim2.new(0,t-0.5*h,0,u-0.5*p)o.Rotation=math.deg(s)o.BorderSizePixel=0;return o end;Drawing.Fonts={}Drawing.Fonts.UI=0;Drawing.Fonts.System=1;Drawing.Fonts.Plex=2;Drawing.Fonts.Monospace=3;Drawing.new=newcclosure(function(v)if v=="Triangle"then local w={}return setmetatable({},{__index=function(self,x)if x=="Remove"or x=="Destroy"then return function()end end;return w[x]end,__newindex=function(self,x,y)w[x]=y end})end;if v=="Line"then local w={}local z=Instance.new("Frame",Parent)z.ZIndex=3000;return setmetatable({},{__index=function(self,x)if x=="Remove"or x=="Destroy"then z:Destroy()return function()end end;return w[x]end,__newindex=function(self,x,y)w[x]=y;if x=="Visible"then z.Visible=y end;if x=="Color"then z.BackgroundColor3=y end;if x=="Transparency"then z.BackgroundTransparency=math.clamp(1-y,0,1)end;if x=="From"then d=l(w.From,w.To,z)return nil end;if x=="To"then d=l(w.From,w.To,z)return nil end end})end;if v=="Circle"then local A={}local B=Instance.new("Frame",Parent)B.BorderSizePixel=0;B.AnchorPoint=Vector2.new(0.5,0.5)Instance.new("UICorner",B).CornerRadius=UDim.new(1,0)return setmetatable({},{__index=function(self,x)if x=="Remove"or x=="Destroy"then return function()B:Destroy()end end;return A[x]end,__newindex=function(self,x,y)A[x]=y;if x=="Visible"then B.Visible=y end;if x=="Tansparency"then B.BackgroundTransparency=1-y end;if x=="Color"then B.BackgroundColor3=y end;if x=="Position"then B.Position=UDim2.new(0,y.X,0,y.Y)end;if x=="Radius"then B.Size=UDim2.new(0,y*2,0,y*2)end end})end;if v=="Text"then local C={}local D=Instance.new("TextLabel",Parent)D.BorderSizePixel=0;D.AnchorPoint=Vector2.new(0.5,0.5)return setmetatable({},{__index=function(self,x)if x=="Remove"or x=="Destroy"then return function()D:Destroy()end end;return C[x]end,__newindex=function(self,x,y)C[x]=y;if x=="Visible"then D.Visible=y end;if x=="Color"then D.TextColor3=y end;if x=="Position"then D.Position=UDim2.new(0,y.X,0,y.Y)end;if x=="Transparency"then D.TextTransparency=math.clamp(1-y,0,1)end;if x=="Size"then D.TextSize=y-10 end;if x=="Text"then D.Text=y end end})end;if v=="Quad"then return e()end;if v=="Square"then local E={}local F=Instance.new("Frame",Parent)F.BorderSizePixel=0;return setmetatable({},{__index=function(self,x)if x=="Remove"or x=="Destroy"then return function()F:Destroy()end end;return E[x]end,__newindex=function(self,x,y)E[x]=y;if x=="Visible"then E.Visible=true;F.Visible=y end;if x=="Color"then F.BackgroundColor3=y end;if x=="Transparency"then F.BackgroundTransparency=math.clamp(1-y,0,1)end;if x=="Position"then F.Position=UDim2.new(0,y.X,0,y.Y)end;if x=="Size"then F.Size=UDim2.new(0,y.X,0,y.Y)end end})end end)
         end)
 
         local name = identifyexecutor();
@@ -2935,7 +2944,7 @@ else
             CompleteUI()
             else
             ui.UIFrames.Key.Container.KeyContainer.Instructions.Text =
-                'Your key was incorrect!<br/>Please try getting a new key. If this issue persists, contact support.'
+                'Your key was incorrect!<br/>Please try getting a new key. If this issue ersists, contact support.'
             end
         end)
         else
@@ -3188,7 +3197,7 @@ else
         no warranty implied; use at your own risk
 
         Needs bit32.extract function. If not present it's implemented using BitOp
-        or Lua 5.3 native bit operators. For Lua 5.1 fallbacks to pure Lua
+        or Lua 5.3 native bit operators. Fr Lua 5.1 fallbacks to pure Lua
         implementation inspired by Rici Lake's post:
         http://ricilake.blogspot.co.uk/2007/10/iterating-bits-in-lua.html
 
@@ -3429,7 +3438,7 @@ else
         SOFTWARE.
         ------------------------------------------------------------------------------
         ALTERNATIVE B - Public Domain (www.unlicense.org)
-        This is free and unencumbered software released into the public domain.
+        This is free and unencumbered software released into the pubic domain.
         Anyone is free to copy, modify, publish, use, compile, sell, or distribute this
         software, either in source code form or as a compiled binary, for any purpose,
         commercial or non-commercial, and by any means.
@@ -4018,7 +4027,7 @@ else
                 string.format(
                     '<font size="28"><b>%s</b></font><br/><font size="24">Matched: <i>%s</i></font>',
                     data.title,
-                    table.concat(data.matched, ' ')
+                    table.concat(daa.matched, ' ')
                 )
                 )
             )
@@ -4510,7 +4519,7 @@ else
             _G.fluxus_ui_values["credits"] = 'Fluxus Android gemaakt door:<br/>- Jake Brock<br/>- shakhnozz<br/>- the_king.78<br/><br/><i>Tabblad Scripts mogelijk gemaakt door Scriptblox.com</  i><br/>Ontdek meer producten op <i>flux.li</i>';
             
             _G.fluxus_ui_values["submit_query"] = 'Verzenden';
-            _G.fluxus_ui_values["search_query_text"] = 'Zoekopdracht |  Mogelijk gemaakt door scriptblox.com';
+            _G.fluxus_ui_values["search_query_text"] = 'Zoekopdracht |  Mogelijk gemaaktdoor scriptblox.com';
                 
             _G.fluxus_ui_values["small_ui"] = 'Kleine gebruikersinterface';
             _G.fluxus_ui_values["centeredminimize"] = 'Gebruik gecentreerd minimaliseren';
@@ -4599,7 +4608,7 @@ else
             _G.fluxus_ui_values["welcome_text"] = '<font size="24">Hallo und Willkommen bei Fluxus Adroid!</font><br/>Gebe dein Skript ein oder verwenden die Registerkarte auf der linken Seite';
             _G.fluxus_ui_values["execute_from_textbox"] = 'Ausführen aus der Textbox';
             _G.fluxus_ui_values["execute_from_clipboard"] = 'Ausführen von der Textbox';
-            _G.fluxus_ui_values["credits"] = 'Fluxus Andriod erstellt von:<br/>- Jake Brock<br/>- shakhnozz<br/>- the_king.78<br/><br/><i>Scripts Registerkarte powered by Scriptblox.com</i><br/>Entdecke mehr Produkte bei <i>flux.li</i>';
+            _G.fluxus_ui_values["credits"] = 'Fluxus ndriod erstellt von:<br/>- Jake Brock<br/>- shakhnozz<br/>- the_king.78<br/><br/><i>Scripts Registerkarte powered by Scriptblox.com</i><br/>Entdecke mehr Produkte bei <i>flux.li</i>';
                 
             _G.fluxus_ui_values["submit_query"] = 'Einreichen';
             _G.fluxus_ui_values["search_query_text"] = 'Suchabfrage | Powered by scriptblox.com';
@@ -4976,7 +4985,7 @@ else
         TextLabel_2.Size = UDim2.new(1, 0, 0.699999988, 0)
         TextLabel_2.Font = Enum.Font.SourceSans
         TextLabel_2.Text = _G.fluxus_ui_values["key_get_key"]
-        TextLabel_2.TextColor3 = Global_Text_Color
+        TextLabel_2TextColor3 = Global_Text_Color
         TextLabel_2.TextScaled = true
         TextLabel_2.TextSize = 14.000
         TextLabel_2.TextWrapped = true
@@ -5644,7 +5653,8 @@ else
         ToggleBtn.BackgroundColor3 = Color3.fromRGB(36, 39, 58)
         ToggleBtn.BorderColor3 = Color3.fromRGB(24, 25, 38)
         ToggleBtn.BorderSizePixel = 0
-        ToggleBtn.Position = UDim2.new(0, 16, 0, 16)
+        ToggleBtn.AnchorPoint = Vector2.new(1, 0)
+        ToggleBtn.Position = UDim2.new(1, -52, 0, 110)
         ToggleBtn.Size = UDim2.new(0.0719999969, 0, 0, 32)
         ToggleBtn.Visible = false
 
@@ -5768,7 +5778,7 @@ else
         })
         t:Play()
         t.Completed:Wait()
-        InternalAPI.UIFrames.TransitionUI.Size = UDim2.fromOffset(UIFrames.Loader.AbsoluteSize.X, UIFrames.Loader.AbsoluteSize.Y)
+        InternalAPI.UIFrames.TransitionUI.Size = UDim2.fromOffset(UIFrames.Loader.AbsoluteSize.X,UIFrames.Loader.AbsoluteSize.Y)
         InternalAPI.UIFrames.ToggleBtn.ClickHandler.MouseButton1Click:Connect(function()
             API:Unminimize()
         end)
@@ -5982,7 +5992,7 @@ else
         end
 
         -- Export UI
-        getgenv().fluxusandroidui = API -- branded ui variable w/ platform
+        getgenv().fluxusandroidui = API -- branded ui ariable w/ platform
         getgenv().androidui = API -- unbranded ui variable w/ platform
         getgenv().execui = API -- unbranded ui variable w/o platform
 
@@ -6232,7 +6242,7 @@ else
 
         ----
 
-        modules['lib/ui/component/Checkbox.lua'] = {};
+       modules['lib/ui/component/Checkbox.lua'] = {};
         modules['lib/ui/component/Checkbox.lua'].load = function()
         return function(check, text, default)
         local API = {}
@@ -6489,7 +6499,7 @@ else
         modules['asset-obj.lua'] = modules['asset-obj.lua'];
         modules['asset-obj'] = modules['asset-obj.lua'];
 
-        ----
+       ----
 
         modules['index'] = modules['index.lua'];
         modules['index.lua'] = modules['index.lua'];
@@ -6671,8 +6681,7 @@ else
 
         ----
 
-        modules['lib/ui/Pallete'] = modules['lib/ui/Pallete.lua'];
-        modules['lib\\ui\\Pallete.lua'] = modules['lib/ui/Pallete.lua'];
+        modules['lib/ui/Pallete'] = modules['lib/ui/Pallete.lua'];        modules['lib\\ui\\Pallete.lua'] = modules['lib/ui/Pallete.lua'];
         modules['lib\\ui\\Pallete'] = modules['lib/ui/Pallete.lua'];
 
         ----
