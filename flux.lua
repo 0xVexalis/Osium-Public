@@ -4400,7 +4400,7 @@ else
         ["welcome_text"] = '<font size="24">Hello and Welcome to Fluxus Android!</font><br/>Enter your script or use the games tab on the left',
         ["execute_from_textbox"] = 'Execute from Textbox',
         ["execute_from_clipboard"] = 'Execute from Clipboard',
-        ["credits"] = 'Fluxus Android made by:<br/>- Jake Brock<br/>- the_king.78<br/>- shakhnozz<br/><br/><i>Scripts tab powered by Scriptblox.com</i><br/>Discover more products at <i>flux.li</i>';
+        ["credits"] = 'Fluxus Android made by:<br/>- Jake Brock<br/>- DietCoke<br/>- shakhnozz<br/><br/><i>Scripts tab powered by Scriptblox.com</i><br/>Discover more products at <i>flux.li</i>';
 
         -- Cloud Scripts
 
@@ -4447,7 +4447,7 @@ else
             _G.fluxus_ui_values["welcome_text"] = '<font size="24">Olá e bem-vindo ao Fluxus Android!</font><br/>Digite seu script ou use a aba de jogos à esquerda';
             _G.fluxus_ui_values["execute_from_textbox"] = 'Executar script da caixa de texto';
             _G.fluxus_ui_values["execute_from_clipboard"] = 'Executar script copiado';
-            _G.fluxus_ui_values["credits"] = 'Fluxus Android foi criado por:<br/>- Jake Brock<br/>- shakhnozz<br/>- the_king.78<br/><br/><i>Seção de script alimentada por scriptblox.com</i><br/>Encontre mais produtos em <i>flux.li</i>';
+            _G.fluxus_ui_values["credits"] = 'Fluxus Android foi criado por:<br/>- Jake Brock<br/>- shakhnozz<br/>- DietCoke<br/><br/><i>Seção de script alimentada por scriptblox.com</i><br/>Encontre mais produtos em <i>flux.li</i>';
             
             _G.fluxus_ui_values["submit_query"] = "Procurar";
             _G.fluxus_ui_values["search_query_text"] = 'Pesquisar scripts | Fornecido por scriptblox.com';
@@ -4470,7 +4470,7 @@ else
             _G.fluxus_ui_values["welcome_text"] = '<font size="24">Здравствуйте и добро пожаловать в Флюксус!</font><br/>Введите свой скрипт или используйте вкладку игр слева';
             _G.fluxus_ui_values["execute_from_textbox"] = 'Выполнить скрипт';
             _G.fluxus_ui_values["execute_from_clipboard"] = 'Выполнить скопированное'; 
-            _G.fluxus_ui_values["credits"] = 'Fluxus Android, созданный:<br/>- Jake Brock<br/> - shakhnozz<br/>- the_king.78<br/><br/><i>Вкладка "Скрипты" от Scriptblox.com</i><br/>Подробнее о продуктах на <i>flux.li</i>'; 
+            _G.fluxus_ui_values["credits"] = 'Fluxus Android, созданный:<br/>- Jake Brock<br/> - shakhnozz<br/>- DietCoke<br/><br/><i>Вкладка "Скрипты" от Scriptblox.com</i><br/>Подробнее о продуктах на <i>flux.li</i>'; 
             
             _G.fluxus_ui_values["submit_query"] = 'Поиск';
             _G.fluxus_ui_values["search_query_text"] = 'Найдётся всё | Интегрировано scriptblox.com'; 
@@ -4493,7 +4493,7 @@ else
             _G.fluxus_ui_values["welcome_text"] = '<font size="24">Bok i dobrodošli u Fluxus Android!</font><br/>Upišite svoju skriptu ili koristite tab za igrice na lijevoj strani';
             _G.fluxus_ui_values["execute_from_textbox"] = 'Execute from Textbox';
             _G.fluxus_ui_values["execute_from_clipboard"] = 'Execute from Clipboard';
-            _G.fluxus_ui_values["credits"] = 'Fluxus Android je napravljen od:<br/>- Jake Brock<br/>- shakhnozz<br/>- the_king.78<br/><br/><i>Tab za skripte omogučen od Scriptblox.com</i><br/>Istražite više proizvoda kod <i>flux.li</i>';
+            _G.fluxus_ui_values["credits"] = 'Fluxus Android je napravljen od:<br/>- Jake Brock<br/>- shakhnozz<br/>- DietCoke<br/><br/><i>Tab za skripte omogučen od Scriptblox.com</i><br/>Istražite više proizvoda kod <i>flux.li</i>';
                 
             _G.fluxus_ui_values["submit_query"] = 'Pošalji';
             _G.fluxus_ui_values["search_query_text"] = 'Pretraži | Omogučeno od scriptblox.com';
