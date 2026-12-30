@@ -1,4 +1,4 @@
 {
-  state: "false",
-  reason: "fluxus is in maintenance"
+  "state": false,
+  "reason": "fluxus is in maintenance"
 }
